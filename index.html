@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bestie Valentine 💖</title>
+  <style>
+    :root{
+      --bg1:#fff0f6;
+      --bg2:#ffe3ec;
+      --card:#ffffffcc;
+      --text:#202020;
+      --muted:#6b6b6b;
+      --shadow: 0 18px 45px rgba(0,0,0,.12);
+      --radius: 28px;
+
+      --pink1:#ff5aa1;
+      --pink2:#ff2f7f;
+      --border: rgba(0,0,0,.06);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1100px 700px at 18% 12%, #ffd6e7 0%, transparent 60%),
+        radial-gradient(900px 600px at 82% 18%, #ffe7f2 0%, transparent 60%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:22px;
+      overflow:hidden;
+    }
+
+    /* Floating icons */
+    .float-layer{ position:fixed; inset:0; pointer-events:none; opacity:.75; }
+    .float{
+      position:absolute;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,.08));
+    }
+    @keyframes floatUp{
+      from{ transform: translateY(35vh) translateX(0) rotate(0deg); opacity:0 }
+      12%{ opacity:1 }
+      to{ transform: translateY(-125vh) translateX(90px) rotate(25deg); opacity:0 }
+    }
+
+    .card{
+      width:min(560px, 100%);
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.75);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      backdrop-filter: blur(12px);
+      position:relative;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:flex-end;
+      align-items:center;
+      gap:10px;
+      margin-bottom: 10px;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border-radius:999px;
+      background:#fff;
+      border:1px solid var(--border);
+      font-weight:800;
+      color:#444;
+      font-size: 13px;
+      user-select:none;
+    }
+
+    h1{
+      margin: 8px 0 10px;
+      font-size: clamp(30px, 4.6vw, 46px);
+      letter-spacing:-.02em;
+      text-align:center;
+    }
+    .sub{
+      margin: 0 auto 16px;
+      text-align:center;
+      color:var(--muted);
+      font-size: 16px;
+      line-height: 1.45;
+      max-width: 48ch;
+    }
+    .name{
+      font-weight:950;
+      color: var(--pink2);
+    }
+
+    .stage{
+      position:relative;
+      min-height: 130px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-top: 12px;
+    }
+
+    /* Buttons side-by-side by default */
+    .buttons{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      align-items:center;
+      flex-wrap:wrap;
+      position:relative;
+      padding: 8px;
+    }
+
+    button{
+      border:0;
+      border-radius:999px;
+      padding:14px 18px;
+      font-weight:950;
+      font-size:16px;
+      cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease, width .12s ease;
+      box-shadow: 0 12px 24px rgba(0,0,0,.12);
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:active{ transform: scale(.98); }
+
+    .yes{
+      background: linear-gradient(180deg, var(--pink1), var(--pink2));
+      color:white;
+      min-width: 230px;
+      transform: scale(1);
+    }
+
+    .no{
+      background:#fff;
+      color: var(--pink2);
+      border: 1px solid rgba(255,47,127,.28);
+      min-width: 110px;
+      transform: scale(0.92);
+      position: relative; /* starts in the row */
+    }
+
+    .hint{
+      margin-top: 10px;
+      text-align:center;
+      font-size: 12px;
+      color:#9a9a9a;
+    }
+
+    .footnote{
+      margin-top: 10px;
+      text-align:center;
+      font-size: 13px;
+      color:#8a8a8a;
+      user-select:none;
+    }
+    .footnote b{ color: var(--pink2); font-weight: 900; }
+
+    /* Pages */
+    .page{ display:none; }
+    .page.active{ display:block; }
+
+    .panel{
+      margin-top: 18px;
+      background:#fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 14px;
+    }
+    .panel h2{
+      margin: 4px 0 6px;
+      font-size: 22px;
+      text-align:center;
+    }
+    .panel p{
+      margin: 0 auto 10px;
+      color: var(--muted);
+      text-align:center;
+      line-height:1.45;
+      max-width: 52ch;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top: 10px;
+    }
+    .secondary{
+      background:#111;
+      color:#fff;
+      box-shadow:none;
+      font-size:14px;
+      padding:12px 14px;
+    }
+
+    /* Guess UI */
+    .guess-grid{
+      display:grid;
+      gap:10px;
+      margin-top: 12px;
+    }
+    .guess{
+      width:100%;
+      border-radius: 18px;
+      padding: 14px 14px;
+      background:#fff;
+      border: 1px solid var(--border);
+      box-shadow:none;
+      font-size: 15px;
+      font-weight: 950;
+      text-align:left;
+      cursor:pointer;
+      transition: transform .12s ease, border-color .12s ease, opacity .12s ease;
+    }
+    .guess:hover{ transform: translateY(-1px); }
+    .guess small{
+      display:block;
+      margin-top:4px;
+      font-weight:700;
+      color: var(--muted);
+    }
+    .hintbox{
+      margin-top: 12px;
+      padding: 12px 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,47,127,.20);
+      background: linear-gradient(180deg, #fff, #fff4f8);
+      text-align:center;
+      color:#5d5d5d;
+      font-size: 14px;
+      line-height:1.35;
+    }
+    .hintbox b{ color: var(--pink2); }
+
+    /* Details cards */
+    .details{
+      display:grid;
+      gap:10px;
+      margin-top: 10px;
+    }
+    .detail{
+      background:#fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 12px;
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+    }
+    .icon{
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: linear-gradient(180deg, #ffe3f0, #fff);
+      border: 1px solid rgba(255,47,127,.18);
+      flex: 0 0 auto;
+      font-size: 18px;
+    }
+    .detail b{ display:block; margin-bottom:2px; }
+    .detail span{ color: var(--muted); font-size: 14px; line-height:1.35; }
+
+    /* Final besties figures */
+    .besties-wrap{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap: 12px;
+      margin-top: 10px;
+      flex-wrap:wrap;
+    }
+    .figure{
+      width: 110px;
+      height: 110px;
+      border-radius: 28px;
+      background: #fff;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 22px rgba(0,0,0,.08);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size: 54px;
+      position:relative;
+      overflow:hidden;
+    }
+    .figure:before{
+      content:"";
+      position:absolute;
+      inset:-30px;
+      background: radial-gradient(circle at 30% 30%, #ffe3f0, transparent 60%),
+                  radial-gradient(circle at 70% 70%, #fff0f6, transparent 60%);
+      opacity:.9;
+      transform: rotate(18deg);
+    }
+    .figure span{
+      position:relative;
+      z-index:2;
+      filter: drop-shadow(0 10px 14px rgba(0,0,0,.10));
+    }
+    .yay{
+      font-size: clamp(24px, 3.6vw, 30px);
+      font-weight: 950;
+      text-align:center;
+      margin: 6px 0 0;
+      color: var(--pink2);
+    }
+    .excited{
+      text-align:center;
+      color: var(--muted);
+      margin: 8px auto 0;
+      max-width: 52ch;
+      line-height:1.4;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="float-layer" id="floatLayer"></div>
+
+  <main class="card">
+    <div class="topbar">
+      <div class="pill">February 14 = bestie date 💖</div>
+    </div>
+
+    <!-- PAGE 1 -->
+    <section class="page active" id="page1">
+      <h1>Will you be my Valentine <span class="name">bestie</span>?</h1>
+      <p class="sub">
+        Bestie edition only 💅✨<br/>
+        Just us: snacks, chika, and cute pics.
+      </p>
+
+      <div class="stage" id="stage">
+        <div class="buttons" id="buttonsWrap">
+          <button class="yes" id="yesBtn">OBVIOUSLY 💕</button>
+          <button class="no" id="noBtn">no… 😭</button>
+        </div>
+      </div>
+
+      <div class="footnote">for: <b>honeyboo</b></div>
+      <div class="hint">Try pressing “no” if you want chaos 😭</div>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section class="page" id="page2">
+      <div class="panel">
+        <h2>YAYYYY 💕 It’s a date!!!</h2>
+        <p>We’re dressing cute. Non-negotiable.</p>
+        <div class="actions">
+          <button class="secondary" id="toGuess">Guess where we’ll eat 🍣</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3 (Guess — no name) -->
+    <section class="page" id="page3">
+      <div class="panel">
+        <h2>Guess where we’re eating 👀</h2>
+        <p>Pick one. If you’re wrong… pick again 😭</p>
+
+        <div class="guess-grid" id="guessGrid">
+          <button class="guess" data-choice="wrong">
+            🧋 Milk tea + pastries
+            <small>cute… but not the plan</small>
+          </button>
+
+          <button class="guess" data-choice="wrong">
+            🥓 Korean BBQ
+            <small>tempting, but not today</small>
+          </button>
+
+          <button class="guess" data-choice="right">
+            🍣 Japanese food
+            <small>our faves… and it’s giving “correct” ✨</small>
+          </button>
+
+          <button class="guess" data-choice="wrong">
+            🍝 Pasta night
+            <small>okay slay but no 😭</small>
+          </button>
+        </div>
+
+        <div class="hintbox" id="hintBox">
+          Hint: it’s the one that feels like <b>OUR</b> comfort food 😌✨
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4 (Details) -->
+    <section class="page" id="page4">
+      <div class="panel">
+        <h2>Correct 😌🍣</h2>
+        <p>Okay. Here are the details:</p>
+
+        <div class="details">
+          <div class="detail">
+            <div class="icon">📍</div>
+            <div>
+              <b>Chilo Bar</b>
+              <span>Reservation confirmed ✅</span>
+            </div>
+          </div>
+
+          <div class="detail">
+            <div class="icon">⏰</div>
+            <div>
+              <b>7:00 PM</b>
+              <span>Arrive a bit early for pics + chika 😭📸</span>
+            </div>
+          </div>
+
+          <div class="detail">
+            <div class="icon">🍱</div>
+            <div>
+              <b>Japanese food (our faves)</b>
+              <span>We’re ordering the usual + trying something new ✨</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="secondary" id="toFinal">YAYYYYY 💖</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5 (Final) -->
+    <section class="page" id="page5">
+      <div class="panel">
+        <h2 class="yay">YAYYYY!!! I’m so excited 😭💖</h2>
+        <p class="excited">
+          Bestie date secured. Outfit = cute. Energy = main character. 💅✨
+        </p>
+
+        <div class="besties-wrap" aria-label="Cute besties together">
+          <div class="figure"><span>👯‍♀️</span></div>
+          <div class="figure"><span>🫶</span></div>
+          <div class="figure"><span>🎀</span></div>
+        </div>
+
+        <div class="hintbox" style="margin-top:14px;">
+          See you on <b>Feb 14</b>. Don’t be late 😌⏰
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Floating icons
+    const floatLayer = document.getElementById("floatLayer");
+    const floatChars = ["💗","💖","💞","💕","💘","🎀","✨","🍓","🫶"];
+    for(let i=0;i<24;i++){
+      const s = document.createElement("div");
+      s.className = "float";
+      s.textContent = floatChars[Math.floor(Math.random()*floatChars.length)];
+      s.style.left = Math.random()*100 + "vw";
+      s.style.top = (55 + Math.random()*65) + "vh";
+      s.style.animationDuration = (6 + Math.random()*7) + "s";
+      s.style.animationDelay = (Math.random()*6) + "s";
+      s.style.fontSize = (18 + Math.random()*18) + "px";
+      floatLayer.appendChild(s);
+    }
+
+    // Page switching
+    const pageIds = ["page1","page2","page3","page4","page5"];
+    function showPage(id){
+      for(const pid of pageIds){
+        document.getElementById(pid).classList.toggle("active", pid === id);
+      }
+      confettiPop();
+      if(id === "page1") resetNo();
+      if(id === "page3") resetGuess();
+    }
+
+    // PAGE 1 behavior
+    const stage = document.getElementById("stage");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const buttonsWrap = document.getElementById("buttonsWrap");
+
+    let noTries = 0;
+    const maxDodges = 5;
+    let dodging = false;
+
+    yesBtn.addEventListener("click", ()=> showPage("page2"));
+
+    function startDodge(){
+      if(dodging) return;
+      dodging = true;
+
+      noTries++;
+
+      // Make YES bigger each time
+      const m = yesBtn.style.transform.match(/scale\(([^)]+)\)/);
+      const current = m ? parseFloat(m[1]) : 1;
+      const next = Math.min(1.75, current + 0.10);
+      yesBtn.style.transform = `scale(${next})`;
+      if(next >= 1.20) yesBtn.textContent = "OBVIOUSLY 😌💖";
+      if(next >= 1.38) yesBtn.textContent = "CLICK ME BESTIE 💕";
+      if(next >= 1.52) yesBtn.textContent = "YES. NOW. 💅💖";
+
+      // Let NO jump around inside stage, but snap back BESIDE YES after
+      const stageRect = stage.getBoundingClientRect();
+
+      // Switch NO to absolute (so it can move)
+      noBtn.style.position = "absolute";
+
+      const pad = 10;
+      const maxX = Math.max(pad, stageRect.width - noBtn.offsetWidth - pad);
+      const maxY = Math.max(pad, stageRect.height - noBtn.offsetHeight - pad);
+
+      const x = pad + Math.random() * (maxX - pad);
+      const y = pad + Math.random() * (maxY - pad);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      // Humor: smaller + text changes
+      const scale = Math.max(0.72, 0.92 - noTries*0.05);
+      noBtn.style.transform = `scale(${scale})`;
+      const noTexts = ["no… 😭","wait 😭","stop 😩","HELP 💀","pls 😭","ok fine 😭"];
+      noBtn.textContent = noTexts[Math.min(noTries, noTexts.length-1)];
+
+      // After a short moment, snap it back beside YES (in the row)
+      setTimeout(()=>{
+        if(noTries >= maxDodges){
+          // After enough dodges: disable NO and make YES huge
+          noBtn.style.position = "relative";
+          noBtn.style.left = "";
+          noBtn.style.top = "";
+          noBtn.style.opacity = "0.5";
+          noBtn.disabled = true;
+          noBtn.textContent = "ok fine 😭";
+          yesBtn.style.transform = "scale(1.55)";
+          yesBtn.textContent = "YES. NOW. 💅💖";
+        } else {
+          // Re-attach beside YES
+          noBtn.style.position = "relative";
+          noBtn.style.left = "";
+          noBtn.style.top = "";
+        }
+        dodging = false;
+      }, 320);
+    }
+
+    // Trigger dodge on hover/click/touch
+    noBtn.addEventListener("mouseenter", startDodge);
+    noBtn.addEventListener("click", (e)=>{ e.preventDefault(); startDodge(); });
+    noBtn.addEventListener("touchstart", (e)=>{ e.preventDefault(); startDodge(); }, {passive:false});
+
+    function resetNo(){
+      noTries = 0;
+      dodging = false;
+      noBtn.disabled = false;
+      noBtn.style.opacity = "1";
+      noBtn.style.position = "relative";
+      noBtn.style.left = "";
+      noBtn.style.top = "";
+      noBtn.style.transform = "scale(0.92)";
+      noBtn.textContent = "no… 😭";
+      yesBtn.style.transform = "scale(1)";
+      yesBtn.textContent = "OBVIOUSLY 💕";
+    }
+
+    // PAGE 2 -> Guess
+    document.getElementById("toGuess").addEventListener("click", ()=> showPage("page3"));
+
+    // Guess logic: must choose Japanese
+    const guessGrid = document.getElementById("guessGrid");
+    const hintBox = document.getElementById("hintBox");
+    let wrongTries = 0;
+
+    function resetGuess(){
+      wrongTries = 0;
+      hintBox.innerHTML = `Hint: it’s the one that feels like <b>OUR</b> comfort food 😌✨`;
+      [...guessGrid.querySelectorAll("button")].forEach(b=>{
+        b.disabled = false;
+        b.style.opacity = "1";
+        b.style.borderColor = "var(--border)";
+        b.style.transform = "";
+      });
+    }
+
+    guessGrid.addEventListener("click", (e)=>{
+      const btn = e.target.closest("button[data-choice]");
+      if(!btn) return;
+
+      const isRight = btn.dataset.choice === "right";
+
+      btn.style.borderColor = "rgba(255,47,127,.35)";
+      btn.style.transform = "translateY(-1px)";
+
+      if(!isRight){
+        wrongTries++;
+        btn.style.opacity = "0.6";
+        btn.disabled = true;
+
+        if(wrongTries === 1){
+          hintBox.innerHTML = `Nope 😭 Pick again. Hint: it’s giving <b>🍣</b> vibes.`;
+        } else if(wrongTries === 2){
+          hintBox.innerHTML = `Still no 😭 It’s the one that says <b>our faves</b>…`;
+        } else {
+          hintBox.innerHTML = `BESTIE 😭 choose the one with <b>Japanese food</b> (yes that one).`;
+        }
+        confettiPop();
+        return;
+      }
+
+      // Right answer -> details page
+      [...guessGrid.querySelectorAll("button")].forEach(b=> b.disabled = true);
+      hintBox.innerHTML = `Correct 😌✨ okay proceed…`;
+      setTimeout(()=> showPage("page4"), 500);
+    });
+
+    // Details -> Final
+    document.getElementById("toFinal").addEventListener("click", ()=> showPage("page5"));
+
+    // Confetti
+    function confettiPop(){
+      const chars = ["✨","💖","💗","🎀","💕","🫶"];
+      for(let i=0;i<18;i++){
+        const c = document.createElement("div");
+        c.textContent = chars[Math.floor(Math.random()*chars.length)];
+        c.style.position = "fixed";
+        c.style.left = (50 + (Math.random()*26-13)) + "vw";
+        c.style.top = (45 + (Math.random()*14-7)) + "vh";
+        c.style.fontSize = (14 + Math.random()*18) + "px";
+        c.style.pointerEvents = "none";
+        c.style.transition = "transform 900ms ease, opacity 900ms ease";
+        document.body.appendChild(c);
+        requestAnimationFrame(()=>{
+          c.style.transform = `translate(${(Math.random()*260-130)}px, ${(-230 - Math.random()*170)}px) rotate(${Math.random()*160}deg)`;
+          c.style.opacity = "0";
+        });
+        setTimeout(()=>c.remove(), 1000);
+      }
+    }
+  </script>
+</body>
+</html>
+
